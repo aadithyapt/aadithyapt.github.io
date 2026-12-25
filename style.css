@@ -3,9 +3,9 @@
 @font-face{font-family:Plex;src:url("./assets/fonts/plex-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Plex;src:url("./assets/fonts/plex-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 :root{
- color-scheme:light;--paper:#f7f4ed;--paper2:#eeebe2;--ink:#292b23;--muted:#65655d;--rust:#9c392b;--olive:#49533b;--line:#cdc8b9;--white:#fffdf8;--contrast:#faf7f1;--media:#e8e4d9;--shadow:0 16px 42px #302b2118;--serif:Lora,Georgia,serif;--sans:Plex,"Segoe UI",Arial,sans-serif
+ color-scheme:light;--paper:#fcfaf7;--paper2:#f1e6da;--ink:#302a28;--muted:#655b55;--rust:#9d422c;--olive:#704c43;--line:#d8c7b9;--white:#fffdf9;--contrast:#fff8f2;--media:#eee7df;--shadow:0 16px 42px #4833291a;--serif:Lora,Georgia,serif;--sans:Plex,"Segoe UI",Arial,sans-serif;--action:#a3452e;--action-hover:#78321f;--action-text:#fff9f5;--proof-bg:#694237;--proof-text:#fff4ea;--proof-muted:#f0dcd0;--proof-line:#a57a6b;--proof-value:#fff6ed
 }
-html[data-theme="dark"]{color-scheme:dark;--paper:#262821;--paper2:#30332a;--ink:#f3eee2;--muted:#bcb9ae;--rust:#e4a087;--olive:#c0c9a5;--line:#55574a;--white:#383b31;--contrast:#292b23;--media:#404439;--shadow:0 15px 35px #0003}
+html[data-theme="dark"]{color-scheme:dark;--paper:#292422;--paper2:#3b302b;--ink:#f5e9df;--muted:#c5b2a7;--rust:#f2a686;--olive:#e8b89f;--line:#69544b;--white:#342b28;--contrast:#281c18;--media:#433732;--shadow:0 15px 35px #0003;--action:#df9576;--action-hover:#f2b398;--action-text:#2d211c;--proof-bg:#44312b;--proof-text:#faece3;--proof-muted:#dbc6b8;--proof-line:#795c50;--proof-value:#f5b89b}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:26px}
@@ -217,3 +217,17 @@ dialog::backdrop{background:#171911a8}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 #nav .mobile-contact{display:none}
 @media(max-width:850px){html{scroll-padding-top:88px}.header{position:sticky;top:0;z-index:20}.nav-wrap{background:var(--paper)}#nav .mobile-contact{display:block}}
+
+/* Warm clay and cocoa palette | portfolio theme */
+.btn.primary{background:var(--action);color:var(--action-text);border-color:var(--action)}
+.btn.primary:hover{background:var(--action-hover);color:var(--action-text);border-color:var(--action-hover)}
+.proof{background:var(--proof-bg);color:var(--proof-text);border-color:var(--proof-bg)}
+.proof-grid>div{border-color:var(--proof-line)}
+.proof-grid b{color:var(--proof-value)}
+.proof-grid span,.proof-source{color:var(--proof-muted)}
+.proof-source a{color:var(--proof-text)}
+.portrait-frame{background:var(--white)}
+.hero-visual::before{border-color:var(--action)}
+#freelance{background:var(--paper2)}
+#gallery{background:var(--paper2)}
+.footer{background:var(--paper2)}
