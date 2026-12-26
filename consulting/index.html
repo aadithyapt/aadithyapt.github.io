@@ -41,12 +41,9 @@ body{font-size:15px}
 .by{font-size:13px;line-height:1.6}
 .brand{letter-spacing:-.05em}.case h3,.case.feature h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.04em}
 .stage{background:linear-gradient(135deg,#ffead8,#ffc8ad);border-radius:30px;box-shadow:0 20px 50px -35px #973c16aa}
-.stage img{box-shadow:0 20px 32px -12px #6f321854,0 2px 5px #69391616;border-radius:11px}
+.stage img{display:block;box-shadow:0 12px 24px -12px #6f321840,0 2px 5px #69391610;border-radius:11px;transform:none;animation:none}
 .switch{margin-bottom:28px}.stage figcaption{margin-top:28px}
 @media(prefers-reduced-motion:no-preference){
-@keyframes drift{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-6px) rotate(-.35deg)}}
-.stage img{animation:drift 7s ease-in-out infinite}
-.stage:hover img,.stage:focus-within img{animation-play-state:paused}
 .case,.actions a,.switch button{transition:transform .25s ease,box-shadow .25s ease}
 @media(hover:hover){.case:hover{transform:translateY(-5px);box-shadow:0 16px 34px #32261912}.actions a:hover,.switch button:hover{transform:translateY(-2px)}}
 }
