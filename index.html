@@ -5,7 +5,7 @@
 <title>Adithya P T — Data Analytics & Academic Leadership</title>
 <meta name="description" content="Portfolio of Adithya P T, Head of Data Analytics at Route Upskill Academy. Data analytics, business intelligence, AI, projects and academic leadership.">
 <meta name="theme-color" content="#f8f9f6">
-<link rel="stylesheet" href="./style.css?v=forest-motion-20261227"><script src="./content.js" defer></script><script src="./freelance-data.js" defer></script><script src="./app.js?v=editorial-20261225" defer></script><script src="./freelance.js?v=editorial-20261225" defer></script>
+<link rel="stylesheet" href="./style.css?v=forest-motion-v2-20261227"><script src="./content.js" defer></script><script src="./freelance-data.js" defer></script><script src="./app.js?v=editorial-20261225" defer></script><script src="./freelance.js?v=editorial-20261225" defer></script>
 <style>
 @media(prefers-reduced-motion:no-preference){
 .hero-copy{animation:enter .85s ease both}.hero-visual{animation:enter .95s .12s ease both}.proof-grid>div{animation:enter .8s .2s ease both}
@@ -17,6 +17,14 @@
 }
 </style>
 <script defer src="./academic-motion.js?v=20261227"></script>
+<style>
+.reading-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--action);z-index:100;pointer-events:none}
+.hero-visual{isolation:isolate}.hero-visual::after{content:"";position:absolute;inset:12% -5% -4% 12%;background:var(--paper2);border-radius:40% 12% 30% 10%;z-index:-2}
+.project-card,.fc-card{border-radius:12px;background:var(--white);padding:18px;box-shadow:var(--shadow)}
+.section-intro h2::after{content:"";display:block;width:48px;height:3px;background:var(--action);margin-top:14px;border-radius:4px}
+@media(prefers-reduced-motion:no-preference){.hero-visual::after{animation:academic-orbit 9s ease-in-out infinite alternate}@keyframes academic-orbit{to{transform:translate(8px,-12px) rotate(4deg)}}.motion-ready .reveal-pending{transform:translateY(35px) scale(.98)}.motion-ready .reveal-pending.reveal-visible{transform:none;transition-delay:var(--reveal-delay,0ms)}.project-card:hover,.fc-card:hover{transform:translateY(-7px);box-shadow:0 18px 36px #24483a24}.project-card img,.fc-preview img{transition:transform .45s ease}.project-card:hover img,.fc-preview:hover img{transform:scale(1.035)}.hero-actions .primary{position:relative;overflow:hidden}.hero-actions .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff30 50%,transparent 75%);transform:translateX(-120%);animation:academic-shine 5s 1s infinite}@keyframes academic-shine{0%,65%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}}
+</style>
+<script>document.addEventListener('DOMContentLoaded',()=>{const bar=document.createElement('div');bar.className='reading-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);let pending=false;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?scrollY/max:0))+')';pending=false};addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update();const stagger=()=>document.querySelectorAll('.project-grid,.freelance-grid,.photo-gallery,.credential-grid').forEach(grid=>Array.from(grid.children).forEach((el,i)=>el.style.setProperty('--reveal-delay',Math.min(i%4,3)*75+'ms')));stagger();new MutationObserver(stagger).observe(document.querySelector('main'),{childList:true,subtree:true});});</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
