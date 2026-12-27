@@ -231,3 +231,8 @@ dialog::backdrop{background:#171911a8}
 #freelance{background:var(--paper2)}
 #gallery{background:var(--paper2)}
 .footer{background:var(--paper2)}
+
+/* Academic portfolio: neutral stone and forest green */
+:root{--paper:#f8f9f6;--paper2:#eaf0eb;--ink:#202b26;--muted:#526159;--rust:#28634e;--olive:#36594b;--line:#cbd7ce;--white:#ffffff;--contrast:#ffffff;--media:#e4ebe5;--shadow:0 12px 32px #20382a12;--action:#28634e;--action-hover:#194735;--action-text:#ffffff;--proof-bg:#24483a;--proof-text:#ffffff;--proof-muted:#dce9e1;--proof-line:#628474;--proof-value:#ffffff}
+html[data-theme="dark"]{--paper:#17231e;--paper2:#23332b;--ink:#edf4ee;--muted:#baccc0;--rust:#9ad2b4;--olive:#b0d6c0;--line:#496254;--white:#26382e;--contrast:#17231e;--media:#30443a;--action:#9ad2b4;--action-hover:#b6e3c9;--action-text:#17231e;--proof-bg:#263d31;--proof-text:#edf4ee;--proof-muted:#c9ded0;--proof-line:#597765;--proof-value:#edf4ee}
+.btn,.icon-btn{border-radius:6px}.hero h1{letter-spacing:-.055em}.portrait-frame{border-radius:8px}.portrait-frame img{border-radius:4px}
