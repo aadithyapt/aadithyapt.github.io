@@ -7,49 +7,78 @@
 <meta name="theme-color" content="#f8f9f6">
 <link rel="stylesheet" href="./style.css?v=forest-motion-v2-20261227"><script src="./content.js" defer></script><script src="./freelance-data.js" defer></script><script src="./app.js?v=editorial-20261225" defer></script><script src="./freelance.js?v=editorial-20261225" defer></script>
 <style>
+html{scroll-padding-top:86px}
+:root{--paper:#faf9f2;--paper2:#e7efe8;--ink:#132d27;--action:#006451;--rust:#006451;--serif:Georgia,serif}
+.header{background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(15px)}
+.nav-wrap{padding-block:14px}.brand{font:bold 24px var(--sans);letter-spacing:-1px}
+.btn,.icon-btn{border-radius:28px}
+#home{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5%;min-height:min(78svh,810px);padding-block:70px}
+#home h1{font:700 clamp(60px,7.6vw,108px)/1.08 var(--sans);letter-spacing:-.076em;margin:18px 0 22px}
+#home h1 span{color:var(--action)}
+#intro{max-width:460px;font:normal clamp(20px,2vw,28px)/1.42 var(--serif);margin:0}
+.kicker{font:bold 12px/1.6 var(--sans);letter-spacing:.12em;color:var(--rust);text-transform:uppercase}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:32px;font-weight:bold}
+.plot{position:relative;aspect-ratio:1;isolation:isolate;display:grid;place-items:center;background:radial-gradient(var(--line) 1px,transparent 1.3px) center/17px 17px}
+.plot:before{content:"";position:absolute;inset:7% 10%;border-radius:50%;background:var(--paper2);transform:rotate(30deg);border:1px solid var(--line)}
+#portrait{width:69%;height:80%;object-fit:cover;border-radius:50% 50% 8px 8px;position:absolute;top:8%;transition:transform .5s}
+.plot svg{position:absolute;width:105%;bottom:3%;pointer-events:none;overflow:visible}
+.plot path{stroke:#15b995;stroke-width:4;fill:none;stroke-linejoin:round;stroke-dasharray:1;animation:draw 1.6s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}}
+.plot small{position:absolute;bottom:-5px;background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:30px;font-size:13px}
+.proof{background:var(--paper2);--proof-value:var(--action);--proof-muted:var(--muted);--proof-line:var(--line);--proof-text:var(--ink)}
+h2{letter-spacing:-.04em}
+details summary{cursor:pointer;color:var(--rust);padding:12px 0;font-weight:bold}
+#photoGallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:20px}
+.gallery-card{flex:0 0 clamp(210px,25%,300px);scroll-snap-align:start}
+#projectGrid.short>article:nth-child(n+4){display:none}
+#allWork{margin:30px auto 0;display:block}
+#allWork[hidden]{display:none}
+#research{background:var(--paper)}
+@media(max-width:800px){#home{grid-template-columns:1fr;text-align:center;gap:28px;padding-block:38px 52px;min-height:0}#intro{margin:auto}.links{justify-content:center;margin-top:22px}.plot{width:min(78vw,335px);margin:auto}#home h1{font-size:clamp(42px,13vw,80px);margin:12px 0}#intro{font-size:19px}.kicker{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){
-.hero-copy{animation:enter .85s ease both}.hero-visual{animation:enter .95s .12s ease both}.proof-grid>div{animation:enter .8s .2s ease both}
-@keyframes enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-.motion-ready .reveal-pending{opacity:0;transform:translateY(22px)}.motion-ready .reveal-pending.reveal-visible{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
-.project-card,.fc-card,.gallery-card,.training-card,.credential,.btn,.portrait-frame{transition:transform .25s ease,box-shadow .25s ease,background .2s,color .2s}
-@media(hover:hover){.project-card:hover,.fc-card:hover,.gallery-card:hover,.training-card:hover,.credential:hover{transform:translateY(-5px);box-shadow:0 12px 24px #24483a15}.btn:hover{transform:translateY(-2px)}.portrait-frame:hover{transform:rotate(-1deg) scale(1.015)}}
-.btn:active,.gallery-image:active,.icon-btn:active{transform:scale(.97)}
-}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+#home>div,.showcase,details[open] p,dialog[open]{animation:rise .55s ease both}
+#home .plot{animation-delay:.12s}
+.project-card,.fc-card,.btn,.gallery-card,.credential{transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.project-card:hover,.fc-card:hover,.gallery-card:hover,.btn:hover,.credential:hover{transform:translateY(-4px);box-shadow:var(--shadow)}}
+.btn:active,.gallery-image:active{transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){.plot path{animation:none}}
 </style>
-<script defer src="./academic-motion.js?v=20261227"></script>
-<style>
-.reading-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--action);z-index:100;pointer-events:none}
-.hero-visual{isolation:isolate}.hero-visual::after{content:"";position:absolute;inset:12% -5% -4% 12%;background:var(--paper2);border-radius:40% 12% 30% 10%;z-index:-2}
-.project-card,.fc-card{border-radius:12px;background:var(--white);padding:18px;box-shadow:var(--shadow)}
-.section-intro h2::after{content:"";display:block;width:48px;height:3px;background:var(--action);margin-top:14px;border-radius:4px}
-@media(prefers-reduced-motion:no-preference){.hero-visual::after{animation:academic-orbit 9s ease-in-out infinite alternate}@keyframes academic-orbit{to{transform:translate(8px,-12px) rotate(4deg)}}.motion-ready .reveal-pending{transform:translateY(35px) scale(.98)}.motion-ready .reveal-pending.reveal-visible{transform:none;transition-delay:var(--reveal-delay,0ms)}.project-card:hover,.fc-card:hover{transform:translateY(-7px);box-shadow:0 18px 36px #24483a24}.project-card img,.fc-preview img{transition:transform .45s ease}.project-card:hover img,.fc-preview:hover img{transform:scale(1.035)}.hero-actions .primary{position:relative;overflow:hidden}.hero-actions .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff30 50%,transparent 75%);transform:translateX(-120%);animation:academic-shine 5s 1s infinite}@keyframes academic-shine{0%,65%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}}
-</style>
-<script>document.addEventListener('DOMContentLoaded',()=>{const bar=document.createElement('div');bar.className='reading-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);let pending=false;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?scrollY/max:0))+')';pending=false};addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update();const stagger=()=>document.querySelectorAll('.project-grid,.freelance-grid,.photo-gallery,.credential-grid').forEach(grid=>Array.from(grid.children).forEach((el,i)=>el.style.setProperty('--reveal-delay',Math.min(i%4,3)*75+'ms')));stagger();new MutationObserver(stagger).observe(document.querySelector('main'),{childList:true,subtree:true});});</script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const q=s=>document.querySelector(s);
+q('#intro').textContent='I teach students to ask better questions, test their ideas with data and explain what they find.';
+const grid=q('#projectGrid'),more=q('#allWork');
+function reset(){more.hidden=grid.children.length<=3;grid.classList.toggle('short',!more.hidden);more.textContent='Show all '+grid.children.length+' projects';more.setAttribute('aria-expanded','false')}
+new MutationObserver(reset).observe(grid,{childList:true});reset();
+more.onclick=()=>{if(grid.classList.toggle('short')){reset();q('#projects').scrollIntoView()}else{more.textContent='Show fewer projects';more.setAttribute('aria-expanded','true')}};
+document.querySelectorAll('.time-entry').forEach(item=>{let d=document.createElement('details');d.innerHTML='<summary>Role details</summary>';d.append(item.querySelector('p'));item.append(d)});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('showcase');io.unobserve(e.target)}}));
+document.querySelectorAll('.section-intro,.training-card,.time-entry,.contribution-list').forEach(el=>io.observe(el));
+const plot=q('.plot');plot.onpointermove=e=>{let r=plot.getBoundingClientRect();q('#portrait').style.transform='translate('+((e.clientX-r.left)/r.width-.5)*16+'px,'+((e.clientY-r.top)/r.height-.5)*16+'px)'};plot.onpointerleave=()=>q('#portrait').style.transform='';
+});
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="nav-wrap">
-<a class="brand" href="#home" aria-label="Adithya P T home">Adithya P T<span class="brand-dot">.</span></a>
+<a class="brand" href="#home" aria-label="Adithya P T home">APT<span class="brand-dot">.</span></a>
 <button class="nav-toggle icon-btn" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
-<nav id="nav" aria-label="Main navigation"><a href="#projects">Work</a><a href="#freelance">Case studies</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#gallery">Gallery</a><a href="#credentials">Credentials</a><a class="mobile-contact" href="#contact">Contact</a></nav>
+<nav id="nav" aria-label="Main navigation"><a href="#gallery">Teaching</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Journey</a><a href="#credentials">Credentials</a><a class="mobile-contact" href="#contact">Contact</a></nav>
 <div class="nav-actions"><button class="icon-btn" id="theme" aria-label="Toggle light and dark mode" title="Toggle theme">☾</button><a class="btn small primary" href="#contact">Connect</a></div>
 </div></header>
 <main id="main">
-<section class="hero wrap" id="home">
-<div class="hero-copy">
-<p class="hello">Hello, I’m</p>
-<h1>Adithya P T<span class="period">.</span></h1>
-<h2>Data analytics &amp; academic leadership</h2>
-<p class="place">Head of Data Analytics, Route Upskill Academy<br>Kozhikode, Kerala, India</p>
-<p class="intro" id="intro"></p>
-<div class="hero-actions"><a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a class="hero-link" href="#freelance">Applied analytics projects <span aria-hidden="true">↗</span></a></div>
-<div class="hero-links"><a href="https://www.linkedin.com/in/adithyapt/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/aadithyapt" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div>
-<figure class="hero-visual"><div class="portrait-frame"><img id="portrait" alt="Adithya P T's LinkedIn profile photo" width="400" height="400" fetchpriority="high"></div><figcaption><span>Adithya P T</span><span>Data analyst &amp; educator</span></figcaption></figure>
-</section>
+<section id="home" class="wrap">
+<div><p class="kicker">Head of Data Analytics<br>Route Upskill Academy</p>
+<h1>Adithya <span>P T</span></h1><p id="intro"></p>
+<div class="links"><a class="btn primary" href="#gallery">In the classroom ↓</a><a href="#projects">View projects ↗</a></div></div>
+<div class="plot"><img id="portrait" alt="Adithya P T" fetchpriority="high"><svg aria-hidden="true" viewBox="0 0 440 155"><path pathLength="1" d="M5 132 L64 99 113 116 178 70 228 95 306 47 361 64 431 10"/><circle cx="431" cy="10" r="8" fill="#15b995" stroke="var(--paper)" stroke-width="3"/></svg><small>Kozhikode, Kerala</small></div></section>
 <section class="proof"><div class="wrap proof-grid"><div><b>850+</b><span>Students &amp; professionals trained</span></div><div><b>150+</b><span>Current analytics students</span></div><div><b>7</b><span>Faculty team members</span></div><div><b>2 years</b><span>With Route Upskill Academy</span></div></div><p class="wrap proof-source">As reported in my December 2026 <a href="https://www.linkedin.com/in/adithyapt/" target="_blank" rel="noopener">LinkedIn work anniversary update</a>.</p></section>
-<section class="section wrap" id="projects"><div class="section-intro split"><div><h2>Selected work</h2><p class="muted">Business intelligence, applied analytics, research and learning resources.</p></div><a class="btn secondary" href="https://github.com/aadithyapt" target="_blank" rel="noopener">View GitHub profile</a></div>
-<div class="project-controls"><div id="filters" class="filters" role="group" aria-label="Project category"></div><label class="search"><span aria-hidden="true">⌕</span><input id="projectSearch" type="search" placeholder="Search projects" aria-label="Search projects"></label></div><p class="result-count" id="results" aria-live="polite"></p><div class="project-grid" id="projectGrid"></div></section>
+<section class="section tint" id="gallery"><div class="wrap">
+<div class="section-intro split"><div><h2>In the classroom &amp; beyond</h2><p class="muted">Photos from my training and professional journey.</p></div><a class="btn secondary" href="https://www.linkedin.com/in/adithyapt/recent-activity/images/" target="_blank" rel="noopener">View LinkedIn photos</a></div>
+<div id="photoGallery" class="photo-gallery"></div></div></section><section class="section wrap" id="projects"><div class="section-intro split"><div><h2>Selected work</h2><p class="muted">Business intelligence, applied analytics, research and learning resources.</p></div><a class="btn secondary" href="https://github.com/aadithyapt" target="_blank" rel="noopener">View GitHub profile</a></div>
+<div class="project-controls"><div id="filters" class="filters" role="group" aria-label="Project category"></div><label class="search"><span aria-hidden="true">⌕</span><input id="projectSearch" type="search" placeholder="Search projects" aria-label="Search projects"></label></div><p class="result-count" id="results" aria-live="polite"></p><div class="project-grid" id="projectGrid"></div><button class="btn secondary" id="allWork" aria-controls="projectGrid" hidden>Show more</button></section>
 <section class="section tint" id="freelance"><div class="wrap">
 <div class="section-intro split"><div><h2>Applied analytics projects</h2><p class="muted">Six independent projects demonstrating my approach to business analytics, reporting automation and AI using synthetic datasets.</p></div><a class="btn secondary" href="./freelance/Freelance_Analytics_Case_Studies.zip" download>Download source files</a></div>
 <div class="freelance-grid" id="freelanceGrid"></div>
@@ -57,9 +86,7 @@
 </div></section><section class="section wrap" id="about"><div class="section-intro"><h2>About me</h2></div><div class="about-grid"><div><p class="large-text" id="biography"></p><p class="muted">I believe the strongest analysts do more than operate tools. They ask the right questions, verify results and communicate insights that help people make better decisions.</p><div class="pill-line" id="languages"></div></div><div class="education"><h3>Education</h3><div id="education"></div></div></div></section>
 <section class="section tint" id="expertise"><div class="wrap"><div class="section-intro"><h2>Tools &amp; expertise</h2></div><div class="expertise-grid" id="expertiseGrid"></div></div></section>
 <section class="section" id="experience"><div class="wrap"><div class="section-intro"><h2>Experience &amp; academic work</h2></div><div class="career-grid"><div><h3>Professional experience</h3><div class="timeline" id="timeline"></div></div><div><h3>Academic contributions</h3><div id="contributions" class="contribution-list"></div></div></div></div></section>
-<section class="section wrap" id="training"><div class="section-intro"><h2>Corporate &amp; external training</h2></div><div class="training-grid" id="trainingGrid"></div></section><section class="section tint" id="gallery"><div class="wrap">
-<div class="section-intro split"><div><h2>In the classroom &amp; beyond</h2><p class="muted">Photos from my training and professional journey.</p></div><a class="btn secondary" href="https://www.linkedin.com/in/adithyapt/recent-activity/images/" target="_blank" rel="noopener">View LinkedIn photos</a></div>
-<div id="photoGallery" class="photo-gallery"></div></div></section>
+<section class="section wrap" id="training"><div class="section-intro"><h2>Corporate &amp; external training</h2></div><div class="training-grid" id="trainingGrid"></div></section>
 <section class="section tint" id="credentials"><div class="wrap"><div class="section-intro split"><div><h2>Certifications &amp; achievements</h2></div><a class="btn secondary" href="https://www.linkedin.com/in/adithyapt/" target="_blank" rel="noopener">View LinkedIn profile</a></div><div class="credential-grid" id="credentialsGrid"></div><div class="center"><button class="btn secondary" id="moreCredentials" aria-expanded="false">Show all learning credentials</button></div></div></section>
 <section class="section tint" id="research"><div class="wrap research-layout"><div class="section-intro"><h2>Research interests</h2></div><div class="interest-list" id="interests"></div></div></section>
 <section class="section wrap contact" id="contact"><h2>Let’s work together.</h2><p class="muted">Open to academic collaborations, applied analytics projects, industry research and professional learning initiatives.</p><div class="contact-links"><a class="btn primary" href="mailto:aadithyapt1648@gmail.com">Email me ↗</a><a class="btn secondary" href="https://www.linkedin.com/in/adithyapt/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn secondary" href="https://github.com/aadithyapt" target="_blank" rel="noopener">Explore GitHub</a><button class="btn secondary" id="copyLink">Copy portfolio link</button></div><p id="copyStatus" class="muted" role="status"></p></section>
@@ -68,3 +95,4 @@
 <dialog id="projectDialog" aria-labelledby="dialogTitle"><div class="dialog-content"><button class="icon-btn close" id="closeDialog" aria-label="Close project details">×</button><div id="dialogBody"></div></div></dialog>
 <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoDialogTitle"><div class="photo-dialog-inner"><button class="icon-btn close" id="closePhoto" aria-label="Close photo">×</button><img id="fullPhoto" alt=""><div class="photo-dialog-caption"><h2 id="photoDialogTitle"></h2><p id="photoDialogDescription" class="muted"></p><a id="photoSource" href="https://www.linkedin.com/in/adithyapt/recent-activity/images/" target="_blank" rel="noopener">View on LinkedIn</a></div></div></dialog>
 </body></html>
+
