@@ -55,8 +55,8 @@ dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoun
 dialog.addEventListener("close",()=>prevFocus?.focus());
 renderProjects();
 const root=document.documentElement;
-function applyTheme(theme){root.dataset.theme=theme;$("theme").textContent=theme==="dark"?"☀":"☾";$("theme").setAttribute("aria-label",theme==="dark"?"Switch to light mode":"Switch to dark mode");}
-let preferred="light";try{preferred=localStorage.getItem("apt-editorial-theme")||"light"}catch{}
+function applyTheme(theme){root.dataset.theme=theme;const label=theme==="dark"?"Switch to light mode":"Switch to dark mode";$("theme").textContent=theme==="dark"?"☀":"☾";$("theme").setAttribute("aria-label",label);$("theme").title=label;document.querySelector('meta[name="theme-color"]').content=theme==="dark"?"#17231e":"#faf9f2";}
+let preferred="dark";try{preferred=localStorage.getItem("apt-editorial-theme")||"dark"}catch{}
 applyTheme(preferred==="light"?"light":"dark");
 $("theme").addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";applyTheme(next);try{localStorage.setItem("apt-editorial-theme",next)}catch{}});
 $("navToggle").addEventListener("click",()=>{const open=$("navToggle").getAttribute("aria-expanded")==="true";$("navToggle").setAttribute("aria-expanded",String(!open));$("navToggle").setAttribute("aria-label",open?"Open menu":"Close menu");$("nav").classList.toggle("open",!open);});
