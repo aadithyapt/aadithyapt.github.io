@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adithya P T | Freelance Data Analyst & BI Consultant</title>
 <meta name="description" content="Freelance data analytics, Excel, Power BI, SQL, Python, Tableau, reporting automation and business dashboards by Adithya P T. View sample projects and discuss your requirements.">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#1b191c">
+<script>(function(){var t="dark";try{if(localStorage.getItem("apt-editorial-theme")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#1b191c":"#faf9f5";})();</script>
 <meta property="og:title" content="Adithya P T | Freelance Data Analyst & BI Consultant">
 <meta property="og:description" content="Business dashboards, reporting automation and practical data analysis. Explore project demonstrations and discuss your requirements.">
 <meta property="og:url" content="https://aadithyapt.github.io/consulting/">
@@ -49,6 +50,37 @@ body{font-size:15px}
 }
 @media(max-width:900px){.intro h1{font-size:clamp(34px,9vw,59px)}.by{font-size:12px}.intro{gap:38px}}
 @media(max-width:420px){.switch button{padding-inline:7px}.actions{font-size:13px}.by img{width:44px;height:44px}}
+
+/* Theme toggle and dark consulting palette */
+.theme-toggle{order:3;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);font-size:21px;line-height:1;padding:0}
+.theme-toggle:hover{background:var(--cream)}
+.header-inner{gap:20px}
+#navigation{margin-left:auto}
+html[data-theme="dark"]{color-scheme:dark;--paper:#1b191c;--cream:#242125;--white:#2b272b;--green:#f4eeea;--deep:#171518;--text:#f1ebe7;--accent:#ffae86;--sand:#ffbb97;--muted:#bcb3b3;--line:#484044;--hero-text:#f1ebe7}
+html[data-theme="dark"] .brand>span,html[data-theme="dark"] .intro i{color:var(--accent)}
+html[data-theme="dark"] .nav-contact,html[data-theme="dark"] .actions a:first-child,html[data-theme="dark"] .button-primary{background:var(--sand);color:#271b18;border-color:var(--sand)}
+html[data-theme="dark"] .nav-contact:hover,html[data-theme="dark"] .actions a:first-child:hover,html[data-theme="dark"] .button-primary:hover{background:#ffd4bb;color:#271b18;border-color:#ffd4bb}
+html[data-theme="dark"] .stage{background:linear-gradient(135deg,#49342d,#30252a);box-shadow:0 20px 50px -35px #000a}
+html[data-theme="dark"] .switch button,html[data-theme="dark"] .stage figcaption{color:#f7e5da}
+html[data-theme="dark"] .switch [aria-pressed=true]{background:var(--sand);color:#271b18}
+html[data-theme="dark"] .stage img{box-shadow:0 12px 24px -12px #0009,0 2px 5px #0003}
+html[data-theme="dark"] .work,html[data-theme="dark"] .about{background:var(--cream);border-color:var(--line)}
+html[data-theme="dark"] .case,html[data-theme="dark"] .case-image,html[data-theme="dark"] .filter-bar,html[data-theme="dark"] .work-more,html[data-theme="dark"] .credentials,html[data-theme="dark"] .brief{border-color:var(--line)}
+html[data-theme="dark"] .case-image{background:#211e22}
+html[data-theme="dark"] .filter.selected{border-color:var(--accent);color:var(--accent)}
+html[data-theme="dark"] .image-link{background:var(--sand);color:#271b18}
+html[data-theme="dark"] .service,html[data-theme="dark"] .process-grid>li{border-color:var(--line)}
+html[data-theme="dark"] .process-note{background:#382b2b}
+html[data-theme="dark"] .about-photo img{box-shadow:0 0 0 1px var(--line)}
+html[data-theme="dark"] .brief input,html[data-theme="dark"] .brief select,html[data-theme="dark"] .brief textarea{background:var(--paper);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .button-outline:hover{background:var(--green);color:var(--deep)}
+html[data-theme="dark"] .footer{background:var(--deep)}
+html[data-theme="dark"] .footer p,html[data-theme="dark"] .footer-links{color:var(--muted)}
+html[data-theme="dark"] .menu{border-color:var(--line)}
+html[data-theme="dark"] :focus-visible{outline-color:var(--accent)}
+@media(max-width:780px){.header-inner{gap:10px}.brand{margin-right:auto}.theme-toggle{order:1;width:36px;height:36px;font-size:19px}.menu{order:2}#navigation{margin-left:0}}
+@media(max-width:360px){.header-inner{gap:7px}.brand{font-size:1.16rem}.menu{padding-inline:8px}}
+
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +88,9 @@ body{font-size:15px}
 <a class="brand" href="#home" aria-label="Adithya P T home">Adithya P T<span>.</span><small>Data Analytics &amp; BI</small></a>
 <button id="menu" class="menu" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
 <nav id="navigation" aria-label="Main navigation"><a href="#work">Projects</a><a href="#services">Services</a><a href="#process">Approach</a><a href="#about">About</a><a class="nav-contact" href="#contact">Discuss a project ↗</a></nav>
+<button class="theme-toggle" type="button" id="portfolio-theme" aria-label="Switch to light mode" title="Switch to light mode">☀</button>
 </div></header>
+<script>(function(){const root=document.documentElement,button=document.getElementById("portfolio-theme");function apply(theme){root.dataset.theme=theme;const label=theme==="dark"?"Switch to light mode":"Switch to dark mode";button.textContent=theme==="dark"?"☀":"☾";button.setAttribute("aria-label",label);button.title=label;document.querySelector('meta[name="theme-color"]').content=theme==="dark"?"#1b191c":"#faf9f5"}apply(root.dataset.theme==="light"?"light":"dark");button.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";apply(next);try{localStorage.setItem("apt-editorial-theme",next)}catch(e){}})})();</script>
 <main id="main">
 <section id="home" class="container intro">
 <div><div class="by"><img src="../assets/photos/linkedin-profile.jpg" alt="Adithya P T">Hi, I’m Adithya.<br>Freelance data analyst based in Kerala.</div>
