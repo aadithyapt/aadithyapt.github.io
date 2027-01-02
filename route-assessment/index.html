@@ -6,16 +6,16 @@ body{background:#f3f6f9;color:#142a43}main{max-width:820px}header{font-size:19px
 @media(min-width:680px){#reg>label{display:inline-block;width:48%;margin:10px 0}#reg>label:nth-of-type(odd){margin-right:3%}}
 </style></head><body><main><header><b>↗ Route Upskill Academy</b><small>Student assessment</small></header>
 <div id="banner" hidden>Practice only · Scores are shown here. No results are saved or emailed.</div>
-<article><section id="pause" hidden><strong>ASSESSMENT PAUSED</strong><h2>Return to fullscreen</h2><p id="why"></p><p>Your answers are still here. Close other windows and continue when ready.</p><button id="resume">Resume assessment</button></section><form id="reg"><strong>01 &nbsp; / &nbsp; REGISTRATION</strong><h1>Route Assessment</h1>
+<article><section id="pause" hidden><strong>ASSESSMENT PAUSED</strong><h2>Return to fullscreen</h2><p id="why"></p><p>Resuming replaces the current question and clears its answer. Your other answers are kept.</p><button id="resume">Resume assessment</button></section><form id="reg"><strong>01 &nbsp; / &nbsp; REGISTRATION</strong><h1>Route Assessment</h1>
 <p>20 questions · 1 mark each · 20 marks</p>
 <label>Full name<input placeholder="Sample Student" name="name" required maxlength="90" autocomplete="name"></label>
 <label>Email address<input placeholder="student@example.com" name="email" type="email" required autocomplete="email"></label>
 <label>Demo faculty / HOD<select name="demo" required></select></label>
 <label>Invigilator<select name="inv" required></select></label>
 <label id="code">Session code<input name="code" type="password" required autocomplete="off"></label>
-<small>Use sample details. Use a laptop or desktop. Fullscreen is required. Leaving fullscreen or switching tabs or windows pauses the assessment. Interruptions appear with your score. Do not use AI tools.</small>
+<small>Use sample details. Use a laptop or desktop. Fullscreen is required. Leaving fullscreen or switching tabs or windows pauses the assessment. Each time you resume, the current question changes. Interruptions appear with your score. Do not use AI tools.</small>
 <nav><small>Beginner to intermediate</small><button disabled>Start in fullscreen →</button></nav></form>
-<section hidden id="exam"><strong id="topic"></strong><p id="count"></p><progress max="20" value="0"></progress><h2 id="prompt"></h2><div id="choices"></div><nav><button id="prev">Back</button><button id="next">Next →</button></nav></section>
+<section hidden id="exam"><strong id="topic"></strong><p id="count"></p><progress max="20" value="0"></progress><h2 tabindex="-1" id="prompt"></h2><div id="choices"></div><nav><button id="prev">Back</button><button id="next">Next →</button></nav></section>
 <section hidden id="result"><strong>ASSESSMENT SCORE</strong><h1 id="score"></h1><p id="delivery"></p><p>Review your answers below.</p></section>
 <p id="error" role="alert"></p></article></main>
 <script>
@@ -107,6 +107,16 @@ async function enter(){
  }
  if(!full()||document.hidden||!document.hasFocus())throw Error()
 }
+const retired=new Set()
+function replaceCurrent(){
+ const old=qs[pos], used=new Set(qs.map(q=>q.id)), patterns=new Set(qs.map(q=>q.id%40))
+ retired.add(old.id)
+ const candidates=bank.filter(q=>Math.floor(q.id%40/4)===Math.floor(old.id%40/4)&&!patterns.has(q.id%40)&&!used.has(q.id))
+ const fresh=candidates.filter(q=>!retired.has(q.id))
+ const q=shuffle(fresh.length?fresh:candidates)[0]
+ qs[pos]={id:q.id,title:q.title,section:q.section,options:shuffle(q.choices)}
+ delete ans[pos]
+}
 function pause(reason){
  if(!active||paused)return
  paused=true
@@ -122,8 +132,11 @@ window.addEventListener('blur',()=>pause('Window lost focus'))
 window.addEventListener('pagehide',()=>pause('Page left'))
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{if(!full())pause('Fullscreen ended')})
 $('resume').onclick=async()=>{
- try{await enter();paused=false;$('pause').hidden=true;$('exam').hidden=false;$('error').textContent='';show()}
+ if(!paused||$('resume').disabled)return
+ $('resume').disabled=true
+ try{await enter();replaceCurrent();paused=false;$('pause').hidden=true;$('exam').hidden=false;$('error').textContent='';show();$('prompt').focus();window.scrollTo(0,0)}
  catch{$('error').textContent='Allow fullscreen and try again.'}
+ finally{$('resume').disabled=false}
 }
 form.onsubmit=async e=>{
  e.preventDefault()
